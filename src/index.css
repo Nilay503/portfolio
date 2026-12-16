@@ -1,0 +1,421 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-cyan: #00f2ff;
+  --color-neon-pink: #ff00e5;
+  --color-neon-green: #39ff14;
+  --color-neon-purple: #a855f7;
+  --color-bg-dark: #050508;
+  --color-bg-card: #0a0a14;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Inter", sans-serif;
+}
+
+:root {
+  --cyan: #00f2ff;
+  --pink: #ff00e5;
+  --green: #39ff14;
+  --purple: #a855f7;
+  --bg: #050508;
+  --bg2: #0a0a14;
+  --dim: #64748b;
+  --border: rgba(0, 242, 255, 0.18);
+  --glow-c: 0 0 24px rgba(0, 242, 255, 0.4), 0 0 60px rgba(0, 242, 255, 0.1);
+  --glow-p: 0 0 24px rgba(255, 0, 229, 0.4), 0 0 60px rgba(255, 0, 229, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg);
+  font-family: "JetBrains Mono", monospace;
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea {
+    cursor: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050508;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 242, 255, 0.7);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00f2ff;
+}
+
+/* Background Vignette */
+.cyber-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 55%, rgba(4, 5, 10, 0.72) 100%);
+  pointer-events: none;
+}
+
+/* Custom Cursor */
+#cursor {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: var(--cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  box-shadow: var(--glow-c);
+  mix-blend-mode: screen;
+  transition: width 0.15s, height 0.15s, background 0.2s;
+}
+
+#cursor.is-hover {
+  width: 18px;
+  height: 18px;
+  background: var(--pink);
+  box-shadow: var(--glow-p);
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(0, 242, 255, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+#cursor-ring.is-hover {
+  transform: translate(-50%, -50%) scale(1.45);
+  border-color: rgba(255, 0, 229, 0.45);
+}
+
+/* Status Dot */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* Glitch Typography */
+.glitch {
+  color: var(--cyan);
+  position: relative;
+  display: inline-block;
+  text-shadow: var(--glow-c);
+  animation: glitchPulse 3.5s ease-in-out infinite;
+}
+
+@keyframes glitchPulse {
+  0%, 100% {
+    text-shadow: var(--glow-c);
+  }
+  50% {
+    text-shadow: 0 0 40px rgba(0, 242, 255, 0.8), -3px 0 var(--pink), 3px 0 var(--green);
+  }
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.glitch::before {
+  color: var(--pink);
+  animation: g1 4.5s infinite;
+  clip-path: polygon(0 28%, 100% 28%, 100% 48%, 0 48%);
+}
+
+.glitch::after {
+  color: var(--green);
+  animation: g2 4.5s infinite;
+  clip-path: polygon(0 60%, 100% 60%, 100% 76%, 0 76%);
+}
+
+@keyframes g1 {
+  0%, 88%, 100% {
+    transform: none;
+    opacity: 0;
+  }
+  90% {
+    transform: translate(-4px, 1px);
+    opacity: 0.7;
+  }
+  93% {
+    transform: translate(4px, -1px);
+    opacity: 0.7;
+  }
+  95% {
+    opacity: 0;
+  }
+}
+
+@keyframes g2 {
+  0%, 82%, 100% {
+    transform: none;
+    opacity: 0;
+  }
+  84% {
+    transform: translate(4px, 2px);
+    opacity: 0.6;
+  }
+  87% {
+    transform: translate(-3px, -1px);
+    opacity: 0.6;
+  }
+  89% {
+    opacity: 0;
+  }
+}
+
+/* Intro Portal */
+.portal-wrap {
+  position: relative;
+}
+
+.portal-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -48px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 242, 255, 0.09);
+  animation: spin 10s linear infinite;
+  pointer-events: none;
+}
+
+.portal-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -78px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 0, 229, 0.07);
+  animation: spin 16s linear infinite reverse;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.neon-box {
+  background: linear-gradient(135deg, rgba(10, 10, 20, 0.97), rgba(5, 5, 14, 0.98));
+  border: 1px solid rgba(0, 242, 255, 0.25);
+  box-shadow:
+    0 0 40px rgba(0, 242, 255, 0.12),
+    0 0 100px rgba(0, 242, 255, 0.05),
+    inset 0 0 30px rgba(0, 242, 255, 0.03);
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+  animation: floatPortal 6s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes floatPortal {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.scanlines::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 242, 255, 0.008) 3px,
+    rgba(0, 242, 255, 0.008) 4px
+  );
+  animation: scanlines 10s linear infinite;
+}
+
+@keyframes scanlines {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(50%);
+  }
+}
+
+/* Chamfered Cards & Modals */
+.terminal-card {
+  background: rgba(10, 10, 20, 0.95);
+  border: 1px solid rgba(0, 242, 255, 0.2);
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card {
+  background: rgba(10, 10, 20, 0.85);
+  border: 1px solid rgba(0, 242, 255, 0.14);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  transition: all 0.25s ease;
+}
+
+.stat-card:hover {
+  border-color: rgba(0, 242, 255, 0.35);
+  box-shadow: 0 0 30px rgba(0, 242, 255, 0.08);
+  transform: translateY(-4px);
+}
+
+.neon-modal {
+  background: linear-gradient(135deg, rgba(10, 10, 22, 0.98), rgba(5, 5, 16, 0.99));
+  border: 1px solid rgba(0, 242, 255, 0.24);
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), 0 0 80px rgba(0, 242, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  animation: modalIn 0.28s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Neon Sweep Buttons */
+.neon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  text-decoration: none;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.neon-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+  z-index: 0;
+}
+
+.neon-btn:hover {
+  color: #050508;
+}
+
+.neon-btn:hover::before {
+  transform: scaleX(1);
+}
+
+.neon-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.neon-btn--ghost {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #94a3b8;
+}
+
+.neon-btn--ghost::before {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.neon-btn--ghost:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Portal option sweep */
+.portal-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.portal-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 242, 255, 0.08), transparent);
+  transition: left 0.4s ease;
+}
+
+.portal-btn:hover::after {
+  left: 100%;
+}
+
+/* Skill Bars */
+.skill-fill {
+  transition: width 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Game Bookshelf Spine Text */
+.spine-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+

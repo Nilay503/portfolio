@@ -1,133 +1,38 @@
-# Nilay Shukla Portfolio
+# Nilay Shukla | Scrollable React Portfolio
 
-A visually stunning, interactive portfolio website built with modern web technologies. Features a unique physics-based interface with draggable project blocks and a cyberpunk/neon aesthetic.
+An interactive, scrollable cyberpunk developer portfolio built with **React**, **Vite**, **Tailwind CSS v4**, and **Matter.js**, featuring a physics sandbox hero, dynamic cyber-matrix background, GitHub-synced game-shelf project archive, and Web3Forms contact terminal.
 
-![Portfolio Preview](https://img.shields.io/badge/Status-Live-brightgreen)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.2.1-38bdf8)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.3-7952b3)
+## Features
 
-## 🚀 Features
+- **Scrollable Single-Page Architecture**: Smooth navigation across **Home**, **About**, **Projects**, and **Contact** with scrollspy highlighting and an optional **System Initialized** intro portal.
+- **Interactive Matter.js Physics Sandbox**: Grab, drag, and toss neon physics blocks with full desktop mouse and mobile touch scroll support.
+- **Dynamic Neon Cyber Matrix Background**: Scroll-reactive multi-color glyph streams with pointer illumination and tap/click sonar pulse waves.
+- **Game Shelf & Grid Project Archive**: Showcases Nilay's GitHub projects in an interactive neon game-cartridge spine shelf and filterable grid (`All`, `AI & ML`, `Full-Stack & Web`, `Python`, `Security`, `Mobile`, `Game Dev`, `Java`).
+- **Terminal Bio & Contact Form**: Syntax-highlighted `profile.json`, scroll-animated skill bars, and Web3Forms-powered `send_message.js` contact form.
+- **Mobile-Ready**: Responsive layouts, touch-safe physics canvas, and custom desktop pointer cursor.
 
-- **Physics-Based Interface**: Interactive draggable project blocks using Matter.js physics engine
-- **Custom Cursor**: Custom cursor with trailing ring effect
-- **Neon/Cyberpunk Aesthetic**: Glowing neon effects, glitch text animations, and dark theme
-- **Responsive Design**: Fully responsive across all devices
-- **Modal System**: Project details in custom neon-styled modals
-- **Portal Navigation**: Animated portal screen for easy navigation
+## Tech Stack
 
-## 🛠️ Tech Stack
+- **React 19** + **Vite 6**
+- **Tailwind CSS v4**
+- **Matter.js** (2D physics sandbox)
+- **Lucide React** (icons)
+- **GitHub Pages** via GitHub Actions (`.github/workflows/deploy.yml`)
 
-- **HTML5** - Semantic markup
-- **CSS3** - Custom styling with animations
-- **Tailwind CSS v4** - Utility-first CSS framework
-- **Bootstrap 5** - UI components and grid system
-- **JavaScript (ES6+)** - Interactive functionality
-- **Matter.js** - 2D physics engine for interactive elements
+## Getting Started
 
-## 📁 Project Structure
-
-```
-├── index.html          # Main landing page with physics canvas
-├── about.html          # About page
-├── projects.html       # Projects showcase page
-├── contact.html        # Contact information page
-├── script.js           # Main JavaScript for interactivity
-├── style.css           # Global custom styles
-├── pages.css           # Page-specific styles
-├── tw-config.js        # Tailwind configuration
-├── package.json        # Project dependencies
-└── README.md           # This file
-```
-
-## 🎨 Design Elements
-
-### Color Palette
-- **Background Dark**: Deep dark background (#0a0a0a)
-- **Neon Cyan**: Primary accent color (#00f2ff)
-- **Neon Pink**: Secondary accent color (#ff00ff)
-- **Neon Green**: Status/success color (#00ff88)
-
-### Typography
-- **Headings**: JetBrains Mono (monospace, tech feel)
-- **Body**: Inter (clean, readable)
-
-## ⚡ Getting Started
-
-### Prerequisites
-- Modern web browser
-- Code editor (VS Code recommended)
-
-### Installation
-
-1. Clone or download the repository
-2. No build step required - works directly in browser
-3. Open `index.html` in your browser
-
-```
-bash
-# Using VS Code Live Server (recommended)
-npx live-server
-
-# Or simply open index.html directly in browser
-```
-
-### Development
-
-To modify Tailwind CSS:
-
-```
-bash
-# Install dependencies
+```bash
 npm install
-
-# Build Tailwind (if needed)
-npx tailwindcss -i ./input.css -o ./output.css
+npm run dev
 ```
 
-## 📱 Pages
+## Build
 
-### Home (index.html)
-- Hero section with glitch text animation
-- Physics-based draggable project blocks
-- Interactive portal navigation
-- HUD status bar
+```bash
+npm run build
+npm run preview
+```
 
-### About (about.html)
-- Personal background and skills
-- Tech stack expertise
-- Professional experience
+## Author
 
-### Projects (projects.html)
-- Showcase of development projects
-- Project cards with tech tags
-- Links to live demos and repositories
-
-### Contact (contact.html)
-- Contact information
-- Social media links
-- Call to action
-
-## 🎮 Interactions
-
-- **Drag & Drop**: Grab and toss the physics blocks on the home page
-- **Hover Effects**: Neon glow effects on buttons and links
-- **Modal Popups**: Click blocks to view project details
-- **Cursor Trail**: Custom cursor follows mouse movement
-
-## 🤝 Contributing
-
-Feel free to fork this project and customize it for your own portfolio!
-
-## 📄 License
-
-MIT License - Feel free to use this as a template for your own website.
-
-## 👤 Author
-
-**Nilay Shukla**
-- Full-Stack Developer
-- Python & JavaScript Specialist
-
----
-
-> *"Building the Future"*
+**Nilay Shukla** — [github.com/Nilay503](https://github.com/Nilay503)
